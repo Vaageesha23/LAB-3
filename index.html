@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Themed Layout — HTML</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">Startly — Themed UI</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="themeToggle" class="theme-toggle" aria-pressed="false">Toggle theme</button>
+        <button class="btn">Primary action</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h3>Typography & Spacing</h3>
+        <p class="muted">This layout uses a single spacing token (<code>--spacing</code>) and consistent type stack defined at the root.</p>
+      </section>
+
+      <section class="card">
+        <h3>Theming</h3>
+        <p class="muted">Themes are implemented using CSS custom properties. Switching <code>data-theme="dark"</code> updates token values instantly.</p>
+      </section>
+
+      <section class="card">
+        <h3>Reusable Styles</h3>
+        <p class="muted">SCSS mixins generate utilities like card, container, and rhythm spacing rules.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    function setTheme(theme){
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('site-theme', theme);
+      toggle.setAttribute('aria-pressed', theme === 'dark');
+    }
+
+    const saved = localStorage.getItem('site-theme');
+    if(saved){ setTheme(saved); }
+    else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
+  </script>
+</body>
+</html>
